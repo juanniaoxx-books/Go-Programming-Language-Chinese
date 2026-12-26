@@ -7,7 +7,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+import yaml
+
 SITE = Path(sys.argv[1] if len(sys.argv) > 1 else "site")
+try:
+    SITE_URL = yaml.safe_load(Path("mkdocs.yml").read_text(encoding="utf-8")).get("site_url", "")
+except Exception:
+    SITE_URL = ""
+BASE_PATH = urlparse(SITE_URL).path.rstrip("/")
 missing, anchors_missing, checked = [], [], 0
 ids_cache = {}
 
@@ -47,7 +54,12 @@ for html_file in SITE.rglob("*.html"):
         if not path:
             target = html_file
         else:
-            target = (html_file.parent / path).resolve()
+            if path.startswith("/"):
+                if BASE_PATH and (path == BASE_PATH or path.startswith(BASE_PATH + "/")):
+                    path = path[len(BASE_PATH):] or "/"
+                target = (SITE / path.lstrip("/")).resolve()
+            else:
+                target = (html_file.parent / path).resolve()
             if path.endswith("/"):
                 target = target / "index.html"
             elif not target.exists() and (target / "index.html").exists():
@@ -64,3 +76,5 @@ for m in missing[:10]:
     print("  ", m)
 for m in anchors_missing[:10]:
     print("  ", m)
+if missing or anchors_missing:
+    raise SystemExit(1)

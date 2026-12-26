@@ -1,94 +1,91 @@
-# CS 教材中文译注 · 开箱即用套件
+# Go 语言圣经
 
-把一本英文计算机教材（PDF）丢给 AI agent，逐章翻译成中文译注，并生成 MkDocs + Material 站点（可直接发布到 GitHub Pages）。
+**The Go Programming Language**
 
-## 一、最快路径
+中文译注 · Alan A. A. Donovan、Brian W. Kernighan · Addison-Wesley, 2016 · 第 1 版
 
-1. **装依赖**（只需一次）：
-   ```bash
-   python3 -m venv .venv
-   .venv/bin/pip install -r requirements.txt
-   ```
+[书库首页](https://juanniaoxx.github.io/CS-Books-Chinese/) · [开始阅读](https://juanniaoxx-books.github.io/Go-Programming-Language-Chinese/) · [完整目录](https://juanniaoxx-books.github.io/Go-Programming-Language-Chinese/contents/) · [术语表](https://juanniaoxx-books.github.io/Go-Programming-Language-Chinese/glossary/) · [GitHub 源码](https://github.com/juanniaoxx-books/Go-Programming-Language-Chinese)
 
-2. **初始化项目**：把套件目录当工作区，原书 PDF 放在任意位置：
-   ```bash
-   python scripts/init_book.py --pdf "/path/book.pdf" \
-       --title "数据库系统概念" --en-title "Database System Concepts" \
-       --edition "第七版" --authors "Abraham Silberschatz 等" \
-       --publisher "McGraw-Hill, 2020" --dest .
-   ```
-   生成 `book.yml`（章与卷）、`mkdocs.yml`、`docs/`、`images/`、`work/` 等。
-   然后手工把 `book.yml` 里每章的 `zh: 第N章` 改成真正的中文标题（这是唯一必须手改的地方）。
+> 从 hello world 到并发、测试、反射与 unsafe，读懂 Go 的设计，也把 1.5 时代的旧代码迁到 1.27。
 
-3. **把 `TRANSLATION_WORKFLOW.md` 整段交给 AI agent**，并把里面的
-   `{{PDF_PATH}}`、`{{SITE_DIR}}` 等占位符换成本项目的实际值。
-   agent 会按「抽取 → 裁图 → 切分 → 并行翻译 → 统稿 → 构建 → 提交」逐章推进。
+## 导读
 
-## 二、目录结构
+《The Go Programming Language》用一条从 hello world 通向并发服务器、接口、测试、反射与 unsafe 的路线，把语言规则落到可运行的程序上。它篇幅克制、例子密集，是系统学习 Go 的经典入门书。
 
-```text
-book.yml                 卷与章的注册表（唯一的项目配置）
-mkdocs.yml               站点配置（nav 由脚本写入标记区间）
-scripts/
-  init_book.py           读 PDF 目录，生成 project 骨架
-  extract_pdf.py         按章抽取英文正文（带页码标记）
-  crop_figures.py        按图题自动裁切插图（PyMuPDF）
-  split_chapter.py       按页把一章切成若干分片
-  assemble_chapter.py    合并分片：脚注重编号、断句拼接、注号重排
-  build_site.py          生成章节页/目录/术语表/导航/封面统计
-  check_links.py         检查站内链接与锚点
-templates/               首页、关于页、mkdocs、译文规范模板
-theme/                   CSS、JS、字体、页头与 404 覆写
-docs/                    站点源（首页、关于、assets、生成物）
-images/chNN/             每章插图
-data/glossary.tsv        全书术语表（en / zh / note / chapter）
-work/                    抽取的原文、译文草稿、导读（不入库）
-```
+本译本将 13 章编为 3 / 4 / 4 / 3 的四卷，逐段对照原书校订，保留代码、输出、图像与全部练习。正文仍以 Go 1.5 为语境，另用随文版本注记和附录 A 补齐 Go 1.6 至 1.27 的变化。
 
-## 三、逐章操作（手工版）
+**适合读者**：Go 初学者与有经验的开发者；准备系统学习 Go、重读经典或把旧版代码迁到 Go 1.27 的人。
 
-```bash
-# 1. 抽取一章（BOOK_PDF 也可用环境变量）
-.venv/bin/python scripts/extract_pdf.py --pdf "$BOOK_PDF" --chapter 15
+**阅读建议**
 
-# 2. 裁图（生成 images/ch15/fig-15-N.png）
-.venv/bin/python scripts/crop_figures.py --pdf "$BOOK_PDF" --chapter 15
+- 第 1–3 章从程序、类型与字符串打底；第 4 章起进入切片、映射、结构体和 JSON。
+- 第 5–7 章讨论函数、方法与接口；第 8–11 章进入 goroutine、共享内存、包工具与测试。
+- 第 12–13 章深入反射、unsafe 与 cgo；需要把旧代码带到现在时，先查附录 A。
 
-# 3. 切分（页码见 PDF 书签）
-.venv/bin/python scripts/split_chapter.py --chapter 15 \
-  --spec "A:718-729:15.1 概述/15.2 代价,B:730-747:15.4 排序/15.5 连接,C:748-764:其余"
+## 内容概览
 
-# 4. 派单翻译（见 TRANSLATION_WORKFLOW.md 的模板），草稿写到 work/drafts/ch15.partA.md 等
+正文第 1–13 章与新增附录 A；原书前言、书后索引等前后附件未收录。全套 135 道练习保留。
 
-# 5. 写章首材料
-#    work/ch15_abstract.md（本章导读）
-#    work/ch15_intro.md（章首总述段）
-#    work/ch15_terms.tsv（新增术语，en/zh/说明）
+| 卷 | 主题 | 范围 | 篇数 |
+| --- | --- | --- | --- |
+| 第一卷 | 语言基础 | 第 1–3 章 | 3 |
+| 第二卷 | 抽象建模 | 第 4–7 章 | 4 |
+| 第三卷 | 并发工程 | 第 8–11 章 | 4 |
+| 第四卷 | 进阶演进 | 第 12–13 章与附录 A | 3 |
 
-# 6. 统稿
-.venv/bin/python scripts/assemble_chapter.py --chapter 15 --parts A,B,C
+<details>
+<summary>展开完整章目（14 篇）</summary>
 
-# 7. 构建
-.venv/bin/python scripts/build_site.py
-.venv/bin/mkdocs build --strict
-.venv/bin/mkdocs serve        # 预览 http://127.0.0.1:8000/<site_url 路径>/
-```
+**第一卷　语言基础**
 
-## 四、质量闸门
+- 第 1 章　入门
+- 第 2 章　程序结构
+- 第 3 章　基本数据类型
 
-- `mkdocs build --strict` 必须零警告；
-- `python scripts/check_links.py` 无缺失链接、无缺失锚点；
-- 截图抽查：章节页顶部、一个代码块、一幅图、一处表格、页脚；
-- 术语一致性：新词不得与 `data/glossary.tsv` 冲突；
-- 每章单独 commit，便于回滚。
+**第二卷　抽象建模**
 
-## 五、发布到 GitHub Pages
+- 第 4 章　复合数据类型
+- 第 5 章　函数
+- 第 6 章　方法
+- 第 7 章　接口
 
-1. 新建仓库，把目录推送到 `main`；
-2. 修改 `mkdocs.yml` 的 `site_url` 与 `extra.repo`；
-3. 仓库 Settings → Pages → Source 选 **GitHub Actions**；
-4. 推送后 `.github/workflows/deploy.yml` 自动构建发布。
+**第三卷　并发工程**
 
-## 六、说明
+- 第 8 章　Goroutine 与通道
+- 第 9 章　共享变量下的并发
+- 第 10 章　包与 Go 工具
+- 第 11 章　测试
 
-译文仅供学习交流，原书版权归原作者与出版方所有。请勿将整本译文用于商业用途。
+**第四卷　进阶演进**
+
+- 第 12 章　反射
+- 第 13 章　底层编程
+- 附录 A　从 Go 1.5 到 1.27：版本迁补
+
+</details>
+
+## 译本特色
+
+- 13 章 + 1 个版本迁补附录，四卷篇幅 3 / 4 / 4 / 3，章序与原书一致。
+- 34 张随文图像（含动画）、全部代码块、输出与 135 道练习；图号、例号沿用原书。
+- Go 1.5→1.27 版本迁补覆盖 22 个版本，38 条随文注记与 6 条主题迁移路线相互索引，不含 1.28 RC。
+- 195 条中英术语对照；全文可检索，代码可复制，插图可放大。
+- 术语首次出现写作「中文（English）」，书末[术语表](https://juanniaoxx-books.github.io/Go-Programming-Language-Chinese/glossary/)收录 195 条。
+- 全文可检索，支持浅色/深色模式、字号调节与阅读进度；插图可点击放大；代码块可一键复制。
+
+## 书库导航
+
+同一书架上的全部书目：
+
+| 分类 | 书目 |
+| --- | --- |
+| 系统与底层 | [操作系统：三个简单部分](https://juanniaoxx-books.github.io/OSTEP_Chinese/) · [UNIX 环境高级编程](https://juanniaoxx-books.github.io/APUN-Chinese/) · [Linux/UNIX 系统编程接口](https://juanniaoxx-books.github.io/Linux-UNIX-/) · [深入理解计算机系统](https://juanniaoxx-books.github.io/CSAPP-Chinese/) · [计算机程序的构造和解释](https://juanniaoxx-books.github.io/SICP-Chinese/) |
+| C++ 语言与工程 | [C++ Primer 第 5 版](https://juanniaoxx-books.github.io/C-Primer_Chinese/) · [Effective C++ 双卷中文译注](https://juanniaoxx-books.github.io/Effective-morden-C-Chinese-Version/) · [C++ 模板：完整指南](https://juanniaoxx-books.github.io/Cpp_Templates-Chinese-Version/) · [C++ 并发编程实战](https://juanniaoxx-books.github.io/C-Concurrency-in-Action-Chinese-Version/) · [STL源码剖析](https://juanniaoxx-books.github.io/STL-/) |
+| Go 语言与并发 | [Go 并发编程](https://juanniaoxx-books.github.io/Concurrency-in-Go-Chinese/) · **Go 语言圣经** |
+| 数据、网络与算法 | [数据库系统概念](https://juanniaoxx-books.github.io/CMU15445_Book/) · [数据密集型应用系统设计](https://juanniaoxx-books.github.io/DDIA-Chinese/) · [算法导论](https://juanniaoxx-books.github.io/CLRS-Chinese/) · [深入浅出 SQL](https://juanniaoxx-books.github.io/Head-First-SQL-Chinese/) · [计算机网络：自顶向下方法](https://juanniaoxx-books.github.io/ComputerNetwork_Top_to_Down_Chinese/) · [破解编程面试：189 道编程题与解答](https://juanniaoxx-books.github.io/CTCI-Chinese-Version/) |
+| 数学基础 | [具体数学](https://juanniaoxx-books.github.io/Concrete-Mathematics-Chinese/) |
+| 编译与语言 | [编译器设计](https://juanniaoxx-books.github.io/Engineering-a-Compiler-Chinese/) |
+
+## 版权说明
+
+本书译文仅供学习交流。原书版权归 Alan A. A. Donovan、Brian W. Kernighan 与 Addison-Wesley, 2016 所有，请勿用于商业用途。

@@ -7,10 +7,10 @@ book:
   site_url: https://juanniaoxx-books.github.io/Go-Programming-Language-Chinese/
   repo: https://github.com/juanniaoxx-books/Go-Programming-Language-Chinese
 volumes:
-  - {no: 第一卷, zh: 语言基础, en: "Language Foundations"}
-  - {no: 第二卷, zh: 抽象建模, en: "Abstractions and Organization"}
-  - {no: 第三卷, zh: 并发工程, en: "Concurrency and Engineering"}
-  - {no: 第四卷, zh: 进阶演进, en: "Advanced Topics and Evolution"}
+  - {"no": 第一卷, zh: 语言基础, en: "Language Foundations"}
+  - {"no": 第二卷, zh: 抽象建模, en: "Abstractions and Organization"}
+  - {"no": 第三卷, zh: 并发工程, en: "Concurrency and Engineering"}
+  - {"no": 第四卷, zh: 进阶演进, en: "Advanced Topics and Evolution"}
 chapters:
   - {num: 1, src: c1.md, vol: 0, zh: 入门, en: "Tutorial"}
   - {num: 2, src: c2.md, vol: 0, zh: 程序结构, en: "Program Structure"}

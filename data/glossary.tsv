@@ -1,1 +1,196 @@
 en	zh	note	chapter
+package	包	Go 程序的基本组织单元	1
+import declaration	导入声明	import 声明	1
+main function	main 函数	可执行程序的入口	1
+compilation	编译	把源代码翻译为可执行代码	1
+go command	go 命令	Go 工具链的统一入口	1
+identifier	标识符	名称的词法规则	2
+keyword	关键字	Go 的 25 个保留字	2
+predeclared identifier	预声明标识符	如 int、nil、true	2
+constant	常量	编译期即确定的值	2
+variable	变量	保存值的命名存储位置	2
+type declaration	类型声明	type 声明	2
+short variable declaration	简短变量声明	使用 := 的变量声明	2
+pointer	指针	保存变量地址的值	2
+new function	new 函数	分配零值变量的内置函数	2
+lifetime	生命周期	变量可被安全引用的时间范围	2
+garbage collector	垃圾回收器	自动回收不可达对象	2
+escape	逃逸	变量从栈逃逸到堆	2
+assignment	赋值	更新变量的值	2
+tuple assignment	元组赋值	一次为多个变量赋值	2
+assignability	可赋值性	赋值合法性的规则	2
+defined type	定义类型	以 type 声明的命名类型	2
+named type	命名类型	有名称的类型	2
+underlying type	底层类型	命名类型所依附的类型	2
+package clause	包声明	文件开头的 package 子句	2
+import path	导入路径	标识包的路径字符串	2
+init function	init 函数	包初始化时自动执行的函数	2
+package initialization	包初始化	按依赖顺序初始化包	2
+block	块	由花括号界定的作用域	2
+scope	作用域	标识符可见的范围	2
+integer	整数	int、uint 等整数类型	3
+signed integer	有符号整数	可表示负数	3
+unsigned integer	无符号整数	只能表示非负值	3
+rune	rune	Unicode 码点的别名 int32	3
+byte	字节	uint8 的别名	3
+floating-point number	浮点数	float32、float64 等	3
+infinity	无穷大	浮点运算的溢出结果	3
+NaN	非数	not-a-number	3
+complex number	复数	complex64、complex128 等	3
+boolean	布尔值	true 或 false	3
+string	字符串	不可变的字节序列	3
+string literal	字符串字面量	由双引号包围或原始写法	3
+raw string literal	原始字符串字面量	由反引号包围的字符串	3
+escape sequence	转义序列	以反斜杠开头的字符表示	3
+UTF-8	UTF-8	Go 字符串采用的文本编码	3
+Unicode code point	Unicode 码点	字符的 Unicode 编号	3
+substring	子串	字符串的连续片段	3
+constant generator	常量生成器	iota 与重复表达式	3
+untyped constant	无类型常量	可赋给兼容类型的常量	3
+array	数组	固定长度的同构序列	4
+slice	切片	长度可变的序列视图	4
+underlying array	底层数组	切片所引用的数组	4
+length	长度	len 返回的元素个数	4
+capacity	容量	cap 返回的可用空间	4
+append	append	向切片追加元素的内置函数	4
+map	映射	键值对的无序集合	4
+hash table	散列表	映射的实现结构	4
+struct	结构体	由字段组成的聚合类型	4
+field	字段	结构体的命名成员	4
+struct literal	结构体字面量	按字段或位置初始化结构体	4
+struct tag	结构体标签	字段后的字符串元数据	4
+embedded field	嵌入字段	通过嵌入复用方法	4
+anonymous field	匿名成员	仅写类型名的结构体字段	4
+JSON	JSON	JavaScript Object Notation	4
+marshal	序列化	把值编码为可传输格式	4
+unmarshal	反序列化	从编码数据还原值	4
+template	模板	text/template 与 html/template	4
+action	动作	模板中的双花括号指令	4
+function declaration	函数声明	用 func 声明的函数	5
+recursion	递归	函数直接或间接调用自身	5
+stack	栈	函数调用帧的存储区域	5
+multiple return values	多返回值	函数返回多个值	5
+named result	命名返回值	在函数签名中命名的结果	5
+bare return	裸返回	省略返回表达式	5
+error	错误	error 接口习惯用法	5
+error handling	错误处理	显式检查并处理错误	5
+sentinel error	哨兵错误	用作身份比较的预定义错误值	5
+error wrapper	错误包装	保存底层错误并扩展语境	5
+panic	panic	报告无法继续执行的错误	5
+recover	recover	在 defer 中恢复 panic	5
+defer	延迟调用	函数返回时执行调用	5
+function value	函数值	可作为值传递的函数	5
+function literal	函数字面量	匿名函数表达式	5
+closure	闭包	带有捕获环境的函数值	5
+captured variable	被捕获的变量	闭包引用的外部变量	5
+variadic function	可变参数函数	用 ...T 接收零个或多个参数	5
+method	方法	带接收者的函数	6
+receiver	接收者	方法所属的值或类型	6
+pointer receiver	指针接收者	使用 *T 接收者的方法	6
+value receiver	值接收者	使用 T 接收者的方法	6
+method set	方法集	类型可调用方法的集合	6
+method value	方法值	绑定接收者后的函数值	6
+method expression	方法表达式	显式给出接收者参数的函数	6
+embedding	嵌入	把类型作为匿名字段复用	6
+promotion	提升	嵌入类型的方法与字段被提升	6
+encapsulation	封装	用导出规则隐藏实现细节	6
+bit vector	位向量	用位表示的集合类型	6
+interface	接口	行为集合的抽象	7
+interface satisfaction	接口满足	具体类型拥有所需方法	7
+dynamic type	动态类型	接口当前保存的具体类型	7
+dynamic value	动态值	接口当前保存的值	7
+nil interface	nil 接口	动态类型和动态值都为 nil	7
+type assertion	类型断言	从接口中取出具体类型	7
+type switch	类型分支	按动态类型选择分支	7
+contract	契约	接口表达的约定	7
+empty interface	空接口	没有方法的接口	7
+sort.Interface	sort.Interface	旧的排序接口	7
+flag.Value	flag.Value	命令行标志的自定义取值接口	7
+error interface	error 接口	只要求 Error 方法的接口	7
+concurrency	并发	多个活动交错执行	8
+parallelism	并行	多个任务同时执行	8
+goroutine	goroutine	Go 的轻量级并发执行体	8
+channel	通道	在 goroutine 之间传递值	8
+unbuffered channel	无缓冲通道	发送与接收必须同步会合	8
+buffered channel	带缓冲通道	存有有限容量队列的通道	8
+send operation	发送操作	向通道发送值	8
+receive operation	接收操作	从通道接收值	8
+deadlock	死锁	所有 goroutine 都无法继续	8
+pipeline	流水线	由通道串联的处理阶段	8
+multiplexing	多路复用	用 select 等待多个通道	8
+select	select	同时等待多个通信操作	8
+cancellation	取消	请求 goroutine 尽早停止	8
+fan-out	扇出	把任务分给多个执行者	8
+fan-in	扇入	汇聚多个来源的结果	8
+leak	泄漏	不再可结束或回收的资源	8
+race condition	竞争条件	执行顺序影响正确性	9
+data race	数据竞争	无同步地读写同一内存	9
+mutual exclusion	互斥	同一时刻只允许一个访问者	9
+mutex	互斥锁	sync.Mutex 等互斥原语	9
+read-write lock	读写锁	sync.RWMutex	9
+memory synchronization	内存同步	建立并发访问的可见性顺序	9
+happens-before	先行发生	Go 内存模型中的偏序关系	9
+lazy initialization	延迟初始化	第一次需要时才创建对象	9
+sync.Once	sync.Once	保证初始化只执行一次	9
+race detector	竞争检测器	go run -race 等启用的检测器	9
+non-blocking cache	非阻塞缓存	访问同一键时合并进行中的计算	9
+thread	操作系统线程	由内核调度的执行线程	9
+dynamic stack	动态栈	按需扩缩的 goroutine 栈	9
+goroutine scheduler	goroutine 调度器	把 goroutine 映射到线程	9
+work stealing	工作窃取	空闲处理器从别处取得任务	9
+GOMAXPROCS	GOMAXPROCS	可并行执行 Go 代码的操作系统线程数上限	9
+package path	包路径	定位包的路径	10
+package declaration	包声明	标识当前文件所属包	10
+dot import	点导入	把包内名字直接引入当前作用域	10
+blank import	空白导入	只为初始化而导入包	10
+internal package	内部包	只能被特定目录树内导入	10
+vendoring	依赖打包	把依赖放进 vendor 目录	10
+workspace	工作区	GOPATH 模式或 go.work 上下文	10
+module	模块	Go 1.11 引入的依赖版本单元	10
+go.mod	go.mod	模块定义与依赖文件	10
+doc comment	文档注释	紧邻声明的注释	10
+build constraint	构建约束	控制文件参与构建的条件	10
+go generate	go generate	运行源码中的生成指令	10
+go list	go list	查询包元数据的命令	10
+go doc	go doc	查看包文档的命令	10
+test function	测试函数	名称以 Test 开头的函数	11
+test coverage	测试覆盖率	被测试执行到的代码比例	11
+benchmark	基准测试	测量性能的测试函数	11
+profiling	性能剖析	分析 CPU、内存或阻塞等数据	11
+example function	示例函数	名称以 Example 开头的可验证示例	11
+subtest	子测试	由 t.Run 创建的测试	11
+table-driven test	表驱动测试	用测试表组织多组用例	11
+fuzzing	模糊测试	用自动生成的输入寻找失败	11
+hermetic test	封闭测试	只依赖可控制环境的测试	11
+reflection	反射	运行时检查类型与值	12
+reflect.Type	reflect.Type	类型的运行时描述	12
+reflect.Value	reflect.Value	值的运行时表示	12
+field tag	字段标签	可通过反射读取的结构体元数据	12
+method set of a type	类型的方法集	可通过反射枚举的方法	12
+S-expression	S 表达式	括号嵌套的数据格式	12
+unsafe package	unsafe 包	绕过 Go 类型安全的底层操作	13
+unsafe.Pointer	unsafe.Pointer	可转换任意指针的底层指针	13
+alignment	对齐	字段在内存中的对齐约束	13
+padding	填充	为满足对齐而插入的空隙	13
+cgo	cgo	在 Go 中调用 C 代码的机制	13
+deep equivalence	深度相等	递归比较复合值是否相等	13
+type alias	类型别名	type T1 = T2；Go 1.9	14
+modules	模块模式	Go 1.11 引入，1.16 默认开启	14
+go workspace	Go 工作区	用 go.work 管理多个模块；Go 1.18	14
+type parameter	类型参数	泛型函数或类型的参数；Go 1.18	14
+type constraint	类型约束	限制类型参数的接口；Go 1.18	14
+type inference	类型推断	根据实参推断类型参数	14
+instantiation	实例化	为泛型声明提供类型实参	14
+generic type	泛型类型	带类型参数的命名类型；Go 1.18	14
+generic function	泛型函数	带类型参数的函数；Go 1.18	14
+generic method	泛型方法	方法声明自己的类型参数；Go 1.27	14
+loop variable	循环变量	Go 1.22 起每轮迭代重新声明	14
+iterator	迭代器	支持 range 的函数；Go 1.23	14
+range over function	函数迭代	for-range 接受迭代函数；Go 1.23	14
+error wrapping	错误包装	用 Unwrap 识别底层错误；Go 1.13	14
+go:embed	go:embed	把文件嵌入程序；Go 1.16	14
+slices package	slices 包	泛型切片工具；Go 1.21	14
+maps package	maps 包	泛型映射工具；Go 1.21	14
+cmp package	cmp 包	有序值比较工具；Go 1.21	14
+log/slog	log/slog	结构化日志包；Go 1.21	14
+encoding/json/v2	encoding/json/v2	Go 1.27 的 JSON 新实现	14

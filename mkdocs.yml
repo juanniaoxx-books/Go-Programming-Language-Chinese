@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------------
 site_name: Go 语言圣经
 site_url: https://juanniaoxx-books.github.io/Go-Programming-Language-Chinese/
-site_description: The Go Programming Language · 中文译注
+site_description: The Go Programming Language · 中文译注（含 Go 1.5–1.27 版本迁补）
 site_author: Alan A. A. Donovan、Brian W. Kernighan
 copyright: 译文仅供学习交流 · 原书版权归原作者与出版方所有
 
@@ -70,7 +70,28 @@ not_in_nav: |
   /contents.md
 
 # NAV:START
-nav: []
+nav:
+  - 第一卷　语言基础:
+      - 第 1 章　入门: chapters/ch01.md
+      - 第 2 章　程序结构: chapters/ch02.md
+      - 第 3 章　基本数据类型: chapters/ch03.md
+  - 第二卷　抽象建模:
+      - 第 4 章　复合数据类型: chapters/ch04.md
+      - 第 5 章　函数: chapters/ch05.md
+      - 第 6 章　方法: chapters/ch06.md
+      - 第 7 章　接口: chapters/ch07.md
+  - 第三卷　并发工程:
+      - 第 8 章　Goroutine 与通道: chapters/ch08.md
+      - 第 9 章　共享变量下的并发: chapters/ch09.md
+      - 第 10 章　包与 Go 工具: chapters/ch10.md
+      - 第 11 章　测试: chapters/ch11.md
+  - 第四卷　进阶演进:
+      - 第 12 章　反射: chapters/ch12.md
+      - 第 13 章　底层编程: chapters/ch13.md
+      - 附录 A　从 Go 1.5 到 1.27：版本迁补: chapters/appendix-a.md
+  - 附录:
+      - 术语表: glossary.md
+      - 关于本书: about.md
 # NAV:END
 
 extra:
@@ -78,8 +99,28 @@ extra:
   homepage: .
   repo: https://github.com/juanniaoxx-books/Go-Programming-Language-Chinese
   # BOOKNAV:START
-  booknav: []
-  # BOOKNAV:END
+  booknav:
+    - text: 首页
+      link: .
+    - text: 目录
+      link: contents/
+    - text: 卷
+      children:
+        - text: 第一卷　语言基础
+          link: chapters/ch01/
+        - text: 第二卷　抽象建模
+          link: chapters/ch04/
+        - text: 第三卷　并发工程
+          link: chapters/ch08/
+        - text: 第四卷　进阶演进
+          link: chapters/ch12/
+    - text: 附录
+      children:
+        - text: 术语表
+          link: glossary/
+        - text: 关于本书
+          link: about/
+# BOOKNAV:END
 
 extra_css:
   - assets/css/book.css

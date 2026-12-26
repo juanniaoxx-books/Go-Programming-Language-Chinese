@@ -27,7 +27,7 @@ FIG_RE = re.compile(r'^(?P<indent>[ ]{0,8})!\[(?P<alt>[^\]]*)\]\((?P<src>[^)\s]+
 CAP_RE = re.compile(r'^(?P<indent>[ ]{0,8})\*(?P<cap>.+?)\*[ \t]*$')
 CAPONLY_RE = re.compile(r'^(?P<indent>[ ]{0,8})\*(?P<cap>图\s*\d+\.\d+[^*\n]*)\*[ \t]*$')
 TABLE_RE = re.compile(r'^[ \t]*\|?[\s:|-]*-{3,}[\s:|-]*$')
-SEC_RE = re.compile(r'^\d+\.\d+')
+SEC_RE = re.compile(r'^(?:\d+|[A-Z])\.\d+')
 FENCE = chr(96) * 3
 
 
@@ -345,7 +345,8 @@ def sync_nav(book):
 def main():
     book = load_book()
     info = write_chapters(book)
-    (DOCS / "contents.md").write_text(build_contents(book, info) + "\n", encoding="utf-8")
+    contents = "---\ntitle: 完整目录\nhide:\n  - toc\n---\n\n" + build_contents(book, info)
+    (DOCS / "contents.md").write_text(contents + "\n", encoding="utf-8")
     (DOCS / "glossary.md").write_text(build_glossary(book) + "\n", encoding="utf-8")
     index = DOCS / "index.md"
     if index.exists():
