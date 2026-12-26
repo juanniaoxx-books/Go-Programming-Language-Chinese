@@ -32,6 +32,7 @@ theme:
         name: 切换到浅色模式
   features:
     - navigation.sections
+    - navigation.indexes
     - navigation.top
     - navigation.footer
     - navigation.tracking
@@ -88,7 +89,13 @@ nav:
   - 第四卷　进阶演进:
       - 第 12 章　反射: chapters/ch12.md
       - 第 13 章　底层编程: chapters/ch13.md
-      - 附录 A　从 Go 1.5 到 1.27：版本迁补: chapters/appendix-a.md
+      - 附录 A　从 Go 1.5 到 1.27：版本迁补:
+          - "章首与导读": chapters/appendix-a/index.md
+          - "A.1 范围与读法": chapters/appendix-a/a1-范围与读法.md
+          - "A.2 版本变迁：Go 1.6 到 Go 1.27": chapters/appendix-a/a2-版本变迁go-16-到-go-127.md
+          - "A.3 按主题串联的迁移路线": chapters/appendix-a/a3-按主题串联的迁移路线.md
+          - "A.4 版本与日期时间线": chapters/appendix-a/a4-版本与日期时间线.md
+          - "A.5 随文注记索引与升级检查表": chapters/appendix-a/a5-随文注记索引与升级检查表.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
@@ -127,3 +134,4 @@ extra_css:
 
 extra_javascript:
   - assets/js/book.js
+  - assets/js/chapter-redirect.js
