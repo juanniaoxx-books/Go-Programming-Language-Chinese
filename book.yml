@@ -1,0 +1,28 @@
+book:
+  title: Go 语言圣经
+  en_title: The Go Programming Language
+  edition: 第 1 版
+  authors: Alan A. A. Donovan、Brian W. Kernighan
+  publisher: Addison-Wesley, 2016
+  site_url: https://juanniaoxx-books.github.io/Go-Programming-Language-Chinese/
+  repo: https://github.com/juanniaoxx-books/Go-Programming-Language-Chinese
+volumes:
+  - {no: 第一卷, zh: 语言基础, en: "Language Foundations"}
+  - {no: 第二卷, zh: 抽象建模, en: "Abstractions and Organization"}
+  - {no: 第三卷, zh: 并发工程, en: "Concurrency and Engineering"}
+  - {no: 第四卷, zh: 进阶演进, en: "Advanced Topics and Evolution"}
+chapters:
+  - {num: 1, src: c1.md, vol: 0, zh: 入门, en: "Tutorial"}
+  - {num: 2, src: c2.md, vol: 0, zh: 程序结构, en: "Program Structure"}
+  - {num: 3, src: c3.md, vol: 0, zh: 基本数据类型, en: "Basic Data Types"}
+  - {num: 4, src: c4.md, vol: 1, zh: 复合数据类型, en: "Composite Types"}
+  - {num: 5, src: c5.md, vol: 1, zh: 函数, en: "Functions"}
+  - {num: 6, src: c6.md, vol: 1, zh: 方法, en: "Methods"}
+  - {num: 7, src: c7.md, vol: 1, zh: 接口, en: "Interfaces"}
+  - {num: 8, src: c8.md, vol: 2, zh: "Goroutine 与通道", en: "Goroutines and Channels"}
+  - {num: 9, src: c9.md, vol: 2, zh: 共享变量下的并发, en: "Concurrency with Shared Variables"}
+  - {num: 10, src: c10.md, vol: 2, zh: 包与 Go 工具, en: "Packages and the Go Tool"}
+  - {num: 11, src: c11.md, vol: 2, zh: 测试, en: "Testing"}
+  - {num: 12, src: c12.md, vol: 3, zh: 反射, en: "Reflection"}
+  - {num: 13, src: c13.md, vol: 3, zh: 底层编程, en: "Low-Level Programming"}
+  - {num: 14, src: a1.md, vol: 3, kind: appendix, label: 附录 A, slug: appendix-a, zh: "从 Go 1.5 到 1.27：版本迁补", en: "From Go 1.5 to Go 1.27: Compatibility Notes"}
